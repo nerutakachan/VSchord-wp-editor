@@ -369,7 +369,26 @@ textarea.code-output {
 		flex-direction: column;
 	}
 	.list-nav ul {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
 		gap: 0.5rem;
+	}
+	.list-nav ul li{
+		text-align: center;
+	}
+	.list-nav ul li a{
+		width: 100%;
+		background-color: rgb(66, 170, 255);
+		color: #fff;
+		border-radius: 0.3em;
+		border: 1px solid #333;
+		line-height: 1;
+		padding: 0.5em 0.3em;
+		text-decoration: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		font-weight: bold;
 	}
 	.list-nav {
 		margin-bottom: 1rem;
