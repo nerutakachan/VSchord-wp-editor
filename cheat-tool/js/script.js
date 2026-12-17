@@ -118,9 +118,18 @@ function generateJSONLD() {
 		schema.hiringOrganization.logo = logoUrl;
 	}
 
-	// 掲載期限 (validThrough) は設定がある場合のみ出力
+	// 掲載期限 (validThrough)
 	if (validThrough) {
-		schema.validThrough = validThrough;
+			// 日付が入力されている場合：T23:59:59+09:00 を付与
+			schema.validThrough = `${validThrough}T23:59:59+09:00`;
+	} else if (datePosted) {
+			// 空欄の場合：掲載開始日（datePosted）から1年後の月末を自動算出して設定
+			const d = new Date(datePosted);
+			d.setFullYear(d.getFullYear() + 1);
+			const y = d.getFullYear();
+			const m = String(d.getMonth() + 1).padStart(2, '0');
+			const lastDay = new Date(y, d.getMonth() + 1, 0).getDate();
+			schema.validThrough = `${y}-${m}-${lastDay}T23:59:59+09:00`;
 	}
 
 	// 業界 (industry)、職種カテゴリ (occupationalCategory)、応募者の所在地要件 (applicantLocationRequirements)
